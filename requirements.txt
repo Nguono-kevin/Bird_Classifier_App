@@ -1,4 +1,5 @@
-tensorflow
 streamlit
-pillow
+tensorflow
 numpy
+pillow
+huggingface_hub
