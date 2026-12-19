@@ -4,6 +4,7 @@ import numpy as np
 import tensorflow as tf
 import time
 
+from huggingface_hub import hf_hub_download
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pathlib import Path
 
