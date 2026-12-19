@@ -94,32 +94,36 @@ CLASSIFIER_MODEL_PATH = (
 # 5. LOAD MODELS ONLY ONCE
 # =====================================================
 
-@st.cache_resource(show_spinner="Loading AI models...")
 
+@st.cache_resource(show_spinner="Downloading and loading AI models...")
 def load_models():
 
-    if not FEATURE_MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"Missing model: {FEATURE_MODEL_PATH.name}"
-        )
+    repo_id = "nguono042/Bird_Classifier_App"
 
-    if not CLASSIFIER_MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"Missing model: {CLASSIFIER_MODEL_PATH.name}"
-        )
+    # Download Xception feature extractor
+    feature_path = hf_hub_download(
+        repo_id=repo_id,
+        filename="xception_feature_extractor.keras"
+    )
 
+    # Download trained classifier
+    classifier_path = hf_hub_download(
+        repo_id=repo_id,
+        filename="bird_feature_classifier.keras"
+    )
+
+    # Load both models
     feature_extractor = load_model(
-        FEATURE_MODEL_PATH,
+        feature_path,
         compile=False
     )
 
     classifier = load_model(
-        CLASSIFIER_MODEL_PATH,
+        classifier_path,
         compile=False
     )
 
     return feature_extractor, classifier
-
 try:
 
     feature_extractor, classifier = load_models()
